@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kisan Sahayak - Agriculture Info</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f1f8e9; color: #333; }
+    header { background: #2e7d32; color: white; padding: 20px; text-align: center; }
+    header h1 { font-size: 28px; }
+    nav { background: #388e3c; padding: 12px; text-align: center; position: sticky; top: 0; z-index: 10; }
+    nav button { background: #66bb6a; color: white; border: none; padding: 10px 18px; margin: 5px; cursor: pointer; border-radius: 20px; font-weight: bold; }
+    nav button.active { background: #ff9800; }
+  .container { max-width: 1200px; margin: 20px auto; padding: 0 15px; }
+  .section { display: none; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  .section.active { display: block; }
+    h2 { color: #2e7d32; margin-bottom: 20px; border-left: 5px solid #ff9800; padding-left: 10px; }
+    
+    /* Crop Cards */
+    .crop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .crop-card { border: 1px solid #c8e6c9; border-radius: 10px; overflow: hidden; background: #fff; }
+    .crop-card img { width: 100%; height: 180px; object-fit: cover; }
+    .crop-info { padding: 15px; }
+    .crop-info h3 { color: #1b5e20; margin-bottom: 8px; }
+    .crop-info p { font-size: 14px; margin: 5px 0; }
+    .tag { background: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 12px; font-size: 12px; display: inline-block; margin: 3px 2px; }
+    
+    /* Tips Section */
+    .tips-list { display: flex; flex-direction: column; gap: 15px; }
+    .tip-card { display: flex; gap: 15px; background: #fafafa; padding: 15px; border-radius: 8px; border-left: 4px solid #ff9800; }
+    .tip-card img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
+    
+    /* Weather & Market */
+    .info-box { background: #e3f2fd; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+    .info-box h3 { color: #1565c0; margin-bottom: 10px; }
+    .weather-grid { display: flex; gap: 15px; flex-wrap: wrap; }
+    .weather-day { background: white; padding: 15px; border-radius: 8px; text-align: center; flex: 1; min-width: 120px; }
+    .weather-day img { width: 50px; }
+    
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+    th { background: #4caf50; color: white; }
+    .price-up { color: green; font-weight: bold; }
+    .price-down { color: red; font-weight: bold; }
+    
+    input, select { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px; }
+    .btn { background: #ff9800; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌾 Kisan Sahayak</h1>
+  <p>Farming tips aur crop information ek jagah</p>
+</header>
+
+<nav>
+  <button onclick="showSection('crops')" class="active">Crop Details</button>
+  <button onclick="showSection('tips')">Farming Tips</button>
+  <button onclick="showSection('weather')">Weather Updates</button>
+  <button onclick="showSection('market')">Market Prices</button>
+</nav>
+
+<div class="container">
+  
+  <!-- 1. CROP DETAILS -->
+  <div id="crops" class="section active">
+    <h2>Crop Details</h2>
+    <select id="cropFilter" onchange="filterCrops()">
+      <option value="all">All Crops</option>
+      <option value="kharif">Kharif</option>
+      <option value="rabi">Rabi</option>
+      <option value="cash">Cash Crops</option>
+    </select>
+    <div class="crop-grid" id="cropGrid"></div>
+  </div>
+
+  <!-- 2. FARMING TIPS -->
+  <div id="tips" class="section">
+    <h2>Farming Tips</h2>
+    <div class="tips-list" id="tipsList"></div>
+  </div>
+
+  <!-- 3. WEATHER UPDATES -->
+  <div id="weather" class="section">
+    <h2>Weather Updates</h2>
+    <div class="info-box">
+      <h3>📍 Aaj ka Mausam - Delhi NCR</h3>
+      <div class="weather-grid">
+        <div class="weather-day">
+          <p><strong>Aaj</strong></p>
+          <img src="https://cdn-icons-png.flaticon.com/128/6974/6974833.png" alt="Sunny">
+          <p>32°C</p>
+          <p>Dhoop</p>
+        </div>
+        <div class="weather-day">
+          <p><strong>Kal</strong></p>
+          <img src="https://cdn-icons-png.flaticon.com/128/414/414927.png" alt="Cloudy">
+          <p>29°C</p>
+          <p>Badal</p>
+        </div>
+        <div class="weather-day">
+          <p><strong>Parso</strong></p>
+          <img src="https://cdn-icons-png.flaticon.com/128/3351/3351979.png" alt="Rain">
+          <p>27°C</p>
+          <p>Baarish</p>
+        </div>
+      </div>
+      <p style="margin-top:15px;"><strong>Kisan Salah:</strong> Agle 2 din baarish ki sambhavna. Dawai ka chhidkav na karein.</p>
+    </div>
+  </div>
+
+  <!-- 4. MARKET PRICES -->
+  <div id="market" class="section">
+    <h2>Market Prices - Mandi Bhav</h2>
+    <div class="info-box">
+      <h3>📈 Aaj ke Bhav - Azadpur Mandi</h3>
+      <table id="marketTable">
+        <thead>
+          <tr><th>Fasal</th><th>Min Rate</th><th>Max Rate</th><th>Avg Rate</th><th>Trend</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p style="margin-top:10px; font-size:12px;">*Rate ₹/Quintal me. Last updated: 08 Oct 2026</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const crops = [
+    {
+      name: "Gehu", type: "rabi", season: "Nov-Apr", water: "Kam", 
+      image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400",
+      info: "Rabi ki mukhya fasal. Thandi jalvayu chahiye.",
+      tags: ["Rabi", "Anaj", "Kam Pani"]
+    },
+    {
+      name: "Dhaan", type: "kharif", season: "Jun-Nov", water: "Zyada", 
+      image: "https://images.unsplash.com/photo-1536431311719-398b6704d4cc?w=400",
+      info: "Kharif ki mukhya fasal. Zyada paani aur garmi chahiye.",
+      tags: ["Kharif", "Anaj", "Paani"]
+    },
+    {
+      name: "Ganna", type: "cash", season: "Feb-Mar", water: "Zyada", 
+      image: "https://images.unsplash.com/photo-1557800636-894a64c1696f?w=400",
+      info: "Cash crop. 12-18 mahine me taiyar. Cheeni banane me use.",
+      tags: ["Cash Crop", "Lambi Fasal"]
+    },
+    {
+      name: "Sarso", type: "rabi", season: "Oct-Mar", water: "Kam", 
+      image: "https://images.unsplash.com/photo-1598030304671-5aa1d6f21128?w=400",
+      info: "Tel wali fasal. Peeli phool wali. Kam paani me ho jati hai.",
+      tags: ["Rabi", "Oilseed"]
+    },
+    {
+      name: "Makka", type: "kharif", season: "Jun-Oct", water: "Medium", 
+      image: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400",
+      info: "Kharif + Zaid dono me. Pashu aahar aur manushya dono ke kaam aati.",
+      tags: ["Kharif", "Anaj"]
+    },
+    {
+      name: "Kapas", type: "cash", season: "Apr-Oct", water: "Medium", 
+      image: "https://images.unsplash.com/photo-1612686637972-7b51e79e2411?w=400",
+      info: "White gold. Kapda udyog ki jaan. Garmi wali jagah best.",
+      tags: ["Cash Crop", "Fiber"]
+    }
+  ];
+
+  const tips = [
+    {
+      title: "Mitti ki Jaanch", 
+      desc: "Har season se pehle mitti test karao. pH aur NPK level pata chalega. Free me Krishi Kendra pe hoti hai.",
+      image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=200"
+    },
+    {
+      title: "Drip Irrigation", 
+      desc: "Paani 60% tak bachao. Drip system lagao. Sarkar 80% tak subsidy deti hai PM-KUSUM yojna me.",
+      image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=200"
+    },
+    {
+      title: "Jaivik Khaad", 
+      desc: "Gobar khaad + Vermicompost use karo. Chemical khaad kam karo. Mitti ki sehat badhegi.",
+      image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=200"
+    },
+    {
+      title: "Fasal Chakra", 
+      desc: "Har saal same fasal mat ugao. Dal wali fasal beech me lagao. Nitrogen fix hoga.",
+      image: "https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?w=200"
+    }
+  ];
+
+  const marketData = [
+    {crop: "Gehu", min: 2100, max: 2250, avg: 2180, trend: "up"},
+    {crop: "Dhaan Basmati", min: 3800, max: 4200, avg: 4000, trend: "up"},
+    {crop: "Sarso", min: 5500, max: 5800, avg: 5650, trend: "down"},
+    {crop: "Chana", min: 4800, max: 5100, avg: 4950, trend: "same"},
+    {crop: "Kapas", min: 6500, max: 7000, avg: 6750, trend: "up"},
+    {crop: "Aaloo", min: 800, max: 1200, avg: 1000, trend: "down"}
+  ];
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function renderCrops(data = crops) {
+    const grid = document.getElementById('cropGrid');
+    grid.innerHTML = '';
+    data.forEach(crop => {
+      grid.innerHTML += `
+        <div class="crop-card">
+          <img src="${crop.image}" alt="${crop.name}">
+          <div class="crop-info">
+            <h3>${crop.name}</h3>
+            <p><strong>Season:</strong> ${crop.season}</p>
+            <p><strong>Paani:</strong> ${crop.water}</p>
+            <p>${crop.info}</p>
+            ${crop.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+          </div>
+        </div>`;
+    });
+  }
+
+  function filterCrops() {
+    const type = document.getElementById('cropFilter').value;
+    if(type === 'all') renderCrops(crops);
+    else renderCrops(crops.filter(c => c.type === type));
+  }
+
+  function renderTips() {
+    const list = document.getElementById('tipsList');
+    list.innerHTML = '';
+    tips.forEach(tip => {
+      list.innerHTML += `
+        <div class="tip-card">
+          <img src="${tip.image}" alt="${tip.title}">
+          <div>
+            <h3>${tip.title}</h3>
+            <p>${tip.desc}</p>
+          </div>
+        </div>`;
+    });
+  }
+
+  function renderMarket() {
+    const tbody = document.querySelector('#marketTable tbody');
+    tbody.innerHTML = '';
+    marketData.forEach(item => {
+      let trendIcon = item.trend === 'up' ? '📈' : item.trend === 'down' ? '📉' : '➖';
+      let trendClass = item.trend === 'up' ? 'price-up' : item.trend === 'down' ? 'price-down' : '';
+      tbody.innerHTML += `
+        <tr>
+          <td>${item.crop}</td>
+          <td>₹${item.min}</td>
+          <td>₹${item.max}</td>
+          <td>₹${item.avg}</td>
+          <td class="${trendClass}">${trendIcon}</td>
+        </tr>`;
+    });
+  }
+
+  // Initial Load
+  renderCrops();
+  renderTips();
+  renderMarket();
+</script>
+
+</body>
+</html>
